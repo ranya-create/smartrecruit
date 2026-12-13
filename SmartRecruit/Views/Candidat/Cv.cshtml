@@ -1,0 +1,35 @@
+﻿@model SmartRecruit.Models.ProfilCandidat?
+@{
+    ViewData["Title"] = "Mon CV";
+}
+
+<h2>Mon CV</h2>
+
+@if (TempData["Succes"] != null)
+{
+    <div class="alert alert-success">@TempData["Succes"]</div>
+}
+@if (TempData["Erreur"] != null)
+{
+    <div class="alert alert-danger">@TempData["Erreur"]</div>
+}
+
+@if (Model?.CvChemin != null)
+{
+    <p>
+        CV actuel : <strong>@Model.CvNomOriginal</strong>
+        <a asp-action="TelechargerCv" class="btn btn-sm btn-outline-secondary ms-2">Télécharger</a>
+    </p>
+}
+else
+{
+    <p class="text-muted">Aucun CV déposé.</p>
+}
+
+<form asp-action="Cv" method="post" enctype="multipart/form-data">
+    <div class="mb-3">
+        <label class="form-label">@(Model?.CvChemin != null ? "Remplacer le CV" : "Déposer un CV") (PDF, 5 Mo max)</label>
+        <input type="file" name="fichier" accept="application/pdf" class="form-control" />
+    </div>
+    <button type="submit" class="btn btn-primary">Envoyer</button>
+</form>

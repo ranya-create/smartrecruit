@@ -44,5 +44,9 @@ using (var scope = app.Services.CreateScope())
             await roleManager.CreateAsync(new IdentityRole(role));
     }
 }
+using (var scope = app.Services.CreateScope())
+{
+    await CompetenceSeeder.SeedAsync(scope.ServiceProvider.GetRequiredService<ApplicationDbContext>());
+}
 
 app.Run();
